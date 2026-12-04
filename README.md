@@ -1,4 +1,4 @@
-# tuple-store
+# access-graph
 
 Three small data-layer abstractions on Postgres, in TypeScript: relationship-based permissions, permission-aware content-graph traversal, and offline-first sync.
 
