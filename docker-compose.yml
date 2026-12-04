@@ -1,0 +1,5 @@
+services:
+  pg:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: tuples, POSTGRES_USER: tuples, POSTGRES_DB: tuples }
+    ports: ["55433:5432"]
