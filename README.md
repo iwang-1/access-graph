@@ -2,9 +2,9 @@
 
 Three small data-layer abstractions on Postgres, in TypeScript: relationship-based permissions, permission-aware content-graph traversal, and offline-first sync.
 
-- **Permissions (`src/perms.ts`)** — Zanzibar-style relation tuples (`object#relation@subject`, subjects may be usersets like `group:eng#member`). A schema of rewrites (`this`, `computed`, tuple-to-userset via `parent`) gives group membership, folder inheritance and "editor implies viewer". `check()` cuts cycles with a visited set, caps depth, memoizes per call, and throws on an unknown relation instead of silently denying.
-- **Content graph (`src/graph.ts`)** — recursive-CTE subtree traversal over `parent` tuples (terminates on cycles) and a permission-filtered variant that composes traversal with `check`.
-- **Sync (`src/sync.ts`)** — clients edit offline into an op queue with a Lamport-style clock; the server assigns a total order, is idempotent per `op_id`, and every replica resolves each (page, field) by highest `(hlc, client_id)`, so disjoint edits merge and same-field conflicts converge identically.
+- **Permissions (`src/perms.ts`)** - Zanzibar-style relation tuples (`object#relation@subject`, subjects may be usersets like `group:eng#member`). A schema of rewrites (`this`, `computed`, tuple-to-userset via `parent`) gives group membership, folder inheritance and "editor implies viewer". `check()` cuts cycles with a visited set, caps depth, memoizes per call, and throws on an unknown relation instead of silently denying.
+- **Content graph (`src/graph.ts`)** - recursive-CTE subtree traversal over `parent` tuples (terminates on cycles) and a permission-filtered variant that composes traversal with `check`.
+- **Sync (`src/sync.ts`)** - clients edit offline into an op queue with a Lamport-style clock; the server assigns a total order, is idempotent per `op_id`, and every replica resolves each (page, field) by highest `(hlc, client_id)`, so disjoint edits merge and same-field conflicts converge identically.
 
 ```
 docker compose up -d && npm i && npm test    # 7 vitest tests against Postgres 16 on :55433
